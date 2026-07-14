@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cala Multiservices — Professional Plan Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange:  #DF611A;
+  --navy:    #001F50;
+  --slate:   #5B6976;
+  --white:   #FFFFFF;
+  --cream:   #F5F6F8;
+  --light:   #EEF0F4;
+  --border:  #D8DCE5;
+  --text:    #1A2A3A;
+  --muted:   #6B7A8D;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #E8ECF0;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.print-btn { text-align: center; margin-bottom: 24px; }
+.print-btn button {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 2px;
+  background: var(--navy); color: var(--white);
+  border: none; padding: 12px 28px;
+  cursor: pointer; border-radius: 3px;
+}
+.print-btn button:hover { background: var(--orange); }
+
+.page {
+  max-width: 820px;
+  margin: 0 auto 32px;
+  background: var(--white);
+  box-shadow: 0 4px 40px rgba(0,31,80,0.18);
+  overflow: hidden;
+}
+
+/* ── COVER ─────────────────────────────── */
+.cover { background: var(--navy); position: relative; overflow: hidden; }
+.cover-accent {
+  position: absolute; top: 0; right: 0;
+  width: 260px; height: 100%;
+  background: linear-gradient(135deg, transparent 30%, rgba(223,97,26,0.12) 100%);
+}
+.cover-gear-bg {
+  position: absolute; right: -60px; top: -60px;
+  width: 320px; height: 320px;
+  border: 2px solid rgba(223,97,26,0.1);
+  border-radius: 50%; opacity: 0.5;
+}
+.cover-gear-bg::after {
+  content:''; position:absolute; inset:30px;
+  border: 2px solid rgba(223,97,26,0.08); border-radius: 50%;
+}
+.cover-inner { position: relative; padding: 48px 56px 0; }
+.cover-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 52px; }
+.cover-logo img { height: 52px; width: auto; filter: brightness(0) invert(1); }
+.cover-ref {
+  text-align: right; font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.5px; line-height: 1.7;
+}
+.cover-ref strong { color: rgba(255,255,255,0.55); }
+.cover-divider { width: 48px; height: 3px; background: var(--orange); margin-bottom: 20px; }
+.cover-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--orange); margin-bottom: 14px;
+}
+.cover-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 74px; line-height: 0.9;
+  color: var(--white); letter-spacing: 1px; margin-bottom: 10px;
+}
+.cover-subtitle {
+  font-size: 14px; color: rgba(255,255,255,0.55);
+  font-weight: 300; max-width: 460px; line-height: 1.7; margin-bottom: 36px;
+}
+.cover-fill {
+  background: rgba(255,255,255,0.05);
+  border-left: 3px solid var(--orange);
+  padding: 16px 22px; margin-bottom: 44px; max-width: 460px;
+}
+.cover-fill .lbl {
+  font-size: 9px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px;
+}
+.cover-fill .line {
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  height: 26px; font-size: 14px; color: var(--white);
+}
+
+/* stats strip on cover */
+.stat-strip {
+  position: relative;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: rgba(0,0,0,0.25);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.stat-cell { padding: 24px 16px; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px; color: var(--orange); line-height: 1;
+}
+.stat-lbl {
+  font-size: 9px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.6);
+  margin-top: 6px; line-height: 1.5;
+}
+
+/* ── SECTIONS ──────────────────────────── */
+.section { padding: 48px 56px; }
+.sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+.sec-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px; color: var(--orange); letter-spacing: 1px;
+}
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px; color: var(--navy); letter-spacing: 0.5px;
+}
+.sec-intro { font-size: 12.5px; color: var(--muted); line-height: 1.8; max-width: 620px; margin-bottom: 28px; }
+.sec-intro strong { color: var(--text); }
+
+/* what we do cards */
+.offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.offer-card {
+  background: var(--cream);
+  border-top: 3px solid var(--orange);
+  padding: 20px 22px;
+}
+.offer-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; color: var(--navy);
+  letter-spacing: 0.5px; margin-bottom: 8px;
+}
+.offer-card p { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+.offer-card p strong { color: var(--text); }
+
+/* cycle */
+.cycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 8px; }
+.cycle-step { position: relative; padding: 0 18px 0 0; }
+.cycle-step::after {
+  content: '→'; position: absolute; right: 2px; top: 8px;
+  color: var(--orange); font-size: 18px; font-weight: 700;
+}
+.cycle-step:last-child::after { content: '↻'; }
+.cycle-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  display: inline-block;
+  background: var(--navy); color: var(--white);
+  font-size: 14px; letter-spacing: 1px;
+  padding: 5px 12px; margin-bottom: 12px;
+}
+.cycle-step h5 { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.cycle-step p { font-size: 10.5px; color: var(--muted); line-height: 1.65; }
+.cycle-note {
+  margin-top: 26px;
+  background: var(--cream);
+  border-left: 3px solid var(--orange);
+  padding: 16px 22px;
+  font-size: 11.5px; color: var(--text); line-height: 1.75;
+}
+
+/* scope table */
+.scope-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.scope-table th {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px; letter-spacing: 1px;
+  text-align: left; color: var(--white);
+  background: var(--navy);
+  padding: 12px 16px;
+}
+.scope-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted); line-height: 1.6;
+  vertical-align: top;
+}
+.scope-table td:first-child { color: var(--navy); font-weight: 600; width: 30%; }
+.scope-table tr:nth-child(even) td { background: var(--cream); }
+.scope-tag {
+  display: inline-block; font-size: 9px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+}
+.tag-prev { background: rgba(0,31,80,0.08); color: var(--navy); }
+.tag-corr { background: rgba(223,97,26,0.12); color: var(--orange); }
+
+/* ── FULL-WIDTH BANDS ──────────────────── */
+.band { padding: 40px 56px; }
+.band-navy { background: var(--navy); color: var(--white); }
+.band-orange { background: var(--orange); color: var(--white); }
+.band-light { background: var(--light); }
+
+.band-head {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; letter-spacing: 1px; margin-bottom: 6px;
+}
+.band-navy .band-head { color: var(--white); }
+.band-sub { font-size: 11px; opacity: 0.65; margin-bottom: 24px; letter-spacing: 0.3px; }
+
+/* experience band */
+.exp-grid { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; }
+.exp-years { text-align: center; border-right: 1px solid rgba(255,255,255,0.15); padding-right: 30px; }
+.exp-years .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 84px; color: var(--orange); line-height: 0.9;
+}
+.exp-years .lbl {
+  font-size: 9.5px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.6);
+  margin-top: 8px; line-height: 1.6;
+}
+.zone-title {
+  font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--orange); margin-bottom: 14px;
+}
+.zone-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.zone-chip {
+  font-size: 11px; font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.85);
+  padding: 7px 16px; border-radius: 30px;
+}
+.zone-chip.hot { background: var(--orange); border-color: var(--orange); color: var(--white); font-weight: 600; }
+.exp-note { font-size: 10.5px; color: rgba(255,255,255,0.45); margin-top: 16px; line-height: 1.6; }
+
+/* why us band */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.why-card { background: rgba(255,255,255,0.07); border-left: 3px solid var(--orange); padding: 18px 22px; }
+.why-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px; letter-spacing: 0.5px;
+  color: var(--white); margin-bottom: 7px;
+}
+.why-card p { font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+/* included / excluded */
+.incl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.incl-col h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 19px; letter-spacing: 0.5px; margin-bottom: 14px;
+}
+.incl-col.yes h4 { color: var(--navy); }
+.incl-col.no h4 { color: var(--slate); }
+.incl-col ul { list-style: none; }
+.incl-col li {
+  font-size: 11.5px; color: var(--muted); line-height: 1.6;
+  padding: 8px 0 8px 26px; position: relative;
+  border-bottom: 1px solid var(--border);
+}
+.incl-col.yes li::before {
+  content: '✓'; position: absolute; left: 2px; top: 8px;
+  color: var(--orange); font-weight: 700;
+}
+.incl-col.no li::before {
+  content: '—'; position: absolute; left: 2px; top: 8px;
+  color: var(--slate); font-weight: 700;
+}
+.transparency {
+  margin-top: 24px;
+  background: var(--cream); border-left: 3px solid var(--navy);
+  padding: 16px 22px; font-size: 11.5px; line-height: 1.75; color: var(--text);
+}
+
+/* investment */
+.inv-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
+.inv-table th {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px; letter-spacing: 1px;
+  text-align: left; color: var(--white);
+  background: var(--navy); padding: 12px 16px;
+}
+.inv-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--muted); }
+.inv-table td:first-child { color: var(--navy); font-weight: 600; }
+.inv-fill {
+  display: inline-block; min-width: 110px;
+  background: var(--cream);
+  border-bottom: 2px solid var(--orange);
+  height: 22px; vertical-align: middle;
+}
+.inv-total td {
+  background: var(--navy); color: var(--white) !important;
+  font-weight: 600; border-bottom: none;
+}
+.inv-total .inv-fill { background: rgba(255,255,255,0.12); }
+.inv-note { font-size: 10.5px; color: var(--muted); margin-top: 14px; line-height: 1.7; }
+
+/* CTA */
+.cta { background: var(--navy); position: relative; overflow: hidden; padding: 52px 56px; }
+.cta::before {
+  content:''; position: absolute; left: -80px; bottom: -80px;
+  width: 280px; height: 280px;
+  border: 2px solid rgba(223,97,26,0.12); border-radius: 50%;
+}
+.cta-grid { position: relative; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+.cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px; line-height: 0.95;
+  color: var(--white); letter-spacing: 0.5px; margin-bottom: 14px;
+}
+.cta-title em { font-style: normal; color: var(--orange); }
+.cta-text { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+.cta-box {
+  background: var(--orange); padding: 28px 26px; text-align: center;
+}
+.cta-box .free {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px; color: var(--white); line-height: 1; letter-spacing: 1px;
+}
+.cta-box .sub {
+  font-size: 10px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.85); margin: 8px 0 16px;
+}
+.cta-box .contact {
+  font-size: 11.5px; color: var(--white); line-height: 2;
+  border-top: 1px solid rgba(255,255,255,0.3); padding-top: 14px;
+}
+.footer {
+  background: #001740; padding: 16px 56px;
+  display: flex; justify-content: space-between;
+  font-size: 9.5px; color: rgba(255,255,255,0.35); letter-spacing: 0.5px;
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .print-btn { display: none; }
+  .page { box-shadow: none; max-width: 100%; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="print-btn"><button onclick="window.print()">PRINT / SAVE PDF</button></div>
+
+<div class="page">
+
+  <!-- ═══ COVER ═══════════════════════════════════════════ -->
+  <div class="cover">
+    <div class="cover-accent"></div>
+    <div class="cover-gear-bg"></div>
+    <div class="cover-inner">
+      <div class="cover-top">
+        <div class="cover-logo"><img src="data:image/png;base64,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hzPviGTtc1sg3VGer6fq9qi107ZpAyIbMMY2Yx3dviVha5zQQ1xAcMHB4hWpOrxLbm9xGGH8jbxkC5UQJAzTBoz2lpAWtdTVDSQYJQR9Eqxz3uILnE4GBk8AsorKsDAqp8fWFbSqRnv+fmDChKOwdSytp3TyN2GhwaA4YLj3LYVbiHRD0Bs36FnSId2dy1cssspBlke8jhtOJWRtXVNaGtqZgAMAB53JCpGOUjEoSlhszzFz4nNbbWxk/GDXZCUzpxRgGkbUQ7Z2cgnZPXwWA1lWRg1U/wDUKsimmizzUr488dlxGU7SPFn6GeB4x9SZtn/imfZcsFyiZDWPZGC1uAdknOzkZwrfTKz51P8A1CsLiXElxJJ4krFSpGUcLyEINPJREReJ6hERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQH/9k=" alt="Cala Multiservices"></div>
+        <div class="cover-ref">
+          Reference: <strong>CMS-PROP-PRO-001</strong><br>
+          Date: <strong>July 2026</strong><br>
+          Prepared by: <strong>Cala Multiservices</strong>
+        </div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-tag">Facility Maintenance Program · Restaurants &amp; Bars</div>
+      <div class="cover-title">PROFESSIONAL<br>PLAN</div>
+      <div class="cover-subtitle">A structured monthly maintenance program that keeps your restaurant guest-ready — one dedicated crew, one plan, one number to call.</div>
+      <div class="cover-fill">
+        <div class="lbl">Prepared for</div>
+        <div class="line"></div>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-cell">
+        <div class="stat-num">2</div>
+        <div class="stat-lbl">Full Work Sessions<br>Every Month</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">2×</div>
+        <div class="stat-lbl">Person Crew<br>Contractor + Technician</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">24/7</div>
+        <div class="stat-lbl">Emergency Line<br>1 Call Covered Monthly</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">1</div>
+        <div class="stat-lbl">Accountable Partner<br>All Systems</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 01 WHAT WE DO ═══════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">WHAT WE DO</span></div>
+    <p class="sec-intro">Your guests judge your space before they taste your food. The Professional Plan puts a dedicated maintenance crew inside your restaurant <strong>twice every month</strong> — working through a prioritized plan built specifically for your building, so small issues never become visible ones.</p>
+    <div class="offer-grid">
+      <div class="offer-card">
+        <h4>TWO FULL WORK SESSIONS PER MONTH</h4>
+        <p>A licensed-trade-experienced contractor and his technician dedicate <strong>a full working day, twice a month,</strong> to your facility — executing your maintenance plan across every system.</p>
+      </div>
+      <div class="offer-card">
+        <h4>ALL SYSTEMS, ONE CREW</h4>
+        <p>Plumbing, electrical safety points, paint &amp; finishes, restrooms, doors and hardware, structural wear points — <strong>handled in one visit by one team</strong>, not five different vendors.</p>
+      </div>
+      <div class="offer-card">
+        <h4>A PLAN THAT THINKS AHEAD</h4>
+        <p>Every visit closes with a documented walkthrough inspection. Those findings <strong>build next month's work list</strong> — your building always has a plan, never a surprise.</p>
+      </div>
+      <div class="offer-card">
+        <h4>24/7 EMERGENCY COVERAGE</h4>
+        <p>A pipe bursts at 11pm on a Saturday? You call, we respond. <strong>One emergency intervention is included every month</strong> — because readiness is part of the plan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BAND: EXPERIENCE + ZONES ════════════════════════ -->
+  <div class="band band-navy">
+    <div class="exp-grid">
+      <div class="exp-years">
+        <div class="num">XX+</div>
+        <div class="lbl">Years of Hands-On<br>Trade Experience</div>
+      </div>
+      <div>
+        <div class="zone-title">Serving Greater Los Angeles</div>
+        <div class="zone-chips">
+          <span class="zone-chip hot">Los Feliz</span>
+          <span class="zone-chip hot">West Hollywood</span>
+          <span class="zone-chip hot">Highland Park</span>
+          <span class="zone-chip">Silver Lake</span>
+          <span class="zone-chip">Mid City</span>
+          <span class="zone-chip">Echo Park</span>
+          <span class="zone-chip">Downtown LA</span>
+          <span class="zone-chip">Hollywood</span>
+        </div>
+        <div class="exp-note">Commercial &amp; residential property maintenance across Los Angeles, California — with active restaurant and bar programs in the city's most demanding dining corridors.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 02 HOW WE WORK ══════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">HOW WE WORK — THE MONTHLY CYCLE</span></div>
+    <p class="sec-intro">This is not a handyman on call. It's a <strong>self-feeding maintenance system</strong>: every session executes this month's priorities and documents what next month needs. Over six months, your building gains a full maintenance history — and you gain a partner who already knows what needs attention before you do.</p>
+    <div class="cycle">
+      <div class="cycle-step">
+        <div class="cycle-badge">STEP 1</div>
+        <h5>Your Monthly Plan</h5>
+        <p>Each month starts with a prioritized work list built from documented findings at your facility.</p>
+      </div>
+      <div class="cycle-step">
+        <div class="cycle-badge">STEP 2</div>
+        <h5>Session One — Execute</h5>
+        <p>Full working day. Contractor + technician work through the plan's top priorities, system by system.</p>
+      </div>
+      <div class="cycle-step">
+        <div class="cycle-badge">STEP 3</div>
+        <h5>Session Two — Execute &amp; Inspect</h5>
+        <p>Second full day completes the list — and closes with a documented facility walkthrough.</p>
+      </div>
+      <div class="cycle-step">
+        <div class="cycle-badge">STEP 4</div>
+        <h5>Next Month, Planned</h5>
+        <p>Walkthrough findings become next month's work list. The cycle repeats — nothing slips through.</p>
+      </div>
+    </div>
+    <div class="cycle-note"><strong>Why this matters to you:</strong> you never manage the maintenance — the system does. You receive a monthly report showing what was done, what was found, and what comes next. Someone is watching your building so you don't have to.</div>
+  </div>
+
+  <!-- ═══ 03 WHAT'S COVERED ═══════════════════════════════ -->
+  <div class="section" style="padding-top:0;">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">WHAT'S COVERED IN YOUR SESSIONS</span></div>
+    <p class="sec-intro">Work performed each session follows your facility's plan. Typical coverage areas for a full-service restaurant:</p>
+    <table class="scope-table">
+      <tr><th>System Area</th><th>Typical Work</th><th style="width:120px;">Type</th></tr>
+      <tr>
+        <td>Plumbing &amp; Drainage</td>
+        <td>Drain performance, fixture repair, leak response, seal and caulking renewal at bars, kitchen lines and prep areas.</td>
+        <td><span class="scope-tag tag-prev">Preventive</span></td>
+      </tr>
+      <tr>
+        <td>Electrical Safety Points</td>
+        <td>Fixture and switch replacement, lighting upkeep, visible wiring checks, dimmer and outlet condition.</td>
+        <td><span class="scope-tag tag-prev">Preventive</span></td>
+      </tr>
+      <tr>
+        <td>Paint &amp; Interior Finishes</td>
+        <td>Touch-ups, wall surface restoration, tile grout, wood conditioning — presentation maintained at guest level.</td>
+        <td><span class="scope-tag tag-corr">Corrective</span></td>
+      </tr>
+      <tr>
+        <td>Restroom Infrastructure</td>
+        <td>Fixture hardware, partitions, dispensers, surface integrity — the space guests judge hardest, kept flawless.</td>
+        <td><span class="scope-tag tag-prev">Preventive</span></td>
+      </tr>
+      <tr>
+        <td>Doors, Hardware &amp; Structural Points</td>
+        <td>Hinges, closers, handrails, staircases, flooring wear points under heavy foot traffic.</td>
+        <td><span class="scope-tag tag-prev">Preventive</span></td>
+      </tr>
+      <tr>
+        <td>Emergency Response</td>
+        <td>One covered emergency intervention per month, 24/7 — burst pipe, failed fixture, urgent safety issue.</td>
+        <td><span class="scope-tag tag-corr">Corrective</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ═══ 04 INCLUDED / NOT INCLUDED ══════════════════════ -->
+  <div class="section" style="padding-top:0;">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">CLEAR TERMS, NO SURPRISES</span></div>
+    <div class="incl-grid">
+      <div class="incl-col yes">
+        <h4>YOUR PLAN INCLUDES</h4>
+        <ul>
+          <li>2 full-day maintenance sessions per month — contractor + technician</li>
+          <li>Prioritized monthly maintenance plan, updated after every visit</li>
+          <li>Documented walkthrough inspection each session</li>
+          <li>1 emergency intervention per month, 24/7 availability</li>
+          <li>Monthly report: work completed, findings, next month's plan</li>
+          <li>One point of contact for your entire facility</li>
+        </ul>
+      </div>
+      <div class="incl-col no">
+        <h4>BILLED SEPARATELY</h4>
+        <ul>
+          <li>Materials, parts and fixtures — approved by you before purchase</li>
+          <li>Work hours beyond the two monthly sessions (priority rate for plan members)</li>
+          <li>Additional emergency calls beyond the monthly covered one (preferred member rate)</li>
+          <li>Specialized licensed-trade projects — coordinated with trusted partners on your behalf</li>
+        </ul>
+      </div>
+    </div>
+    <div class="transparency"><strong>Transparent investment:</strong> your monthly fee covers expert labor — full days of skilled work, planned and documented. Materials are always quoted and approved by you before purchase. No markups hidden inside a flat fee, no paying for parts you didn't need.</div>
+  </div>
+
+  <!-- ═══ BAND: WHY CALA ══════════════════════════════════ -->
+  <div class="band band-navy">
+    <div class="band-head">WHY RESTAURANTS CHOOSE CALA</div>
+    <div class="band-sub">Because a bad review about your space costs more than a bad review about a dish.</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <h4>SOMEONE IS WATCHING YOUR BUILDING</h4>
+        <p>You run service, staff and suppliers. We watch drains, dimmers, seals and surfaces — the things you'd only notice when they fail.</p>
+      </div>
+      <div class="why-card">
+        <h4>ONE CREW, NOT FIVE VENDORS</h4>
+        <p>No coordinating a plumber, an electrician and a painter. One team that knows your building arrives with the list in hand.</p>
+      </div>
+      <div class="why-card">
+        <h4>A PLAN, NOT A PANIC</h4>
+        <p>Every month's work comes from a documented inspection — not from a breakdown. Six months in, your building runs on history and foresight.</p>
+      </div>
+      <div class="why-card">
+        <h4>WHEN IT BREAKS, YOU HAVE US</h4>
+        <p>One emergency call covered every month, 24/7. "A pipe just burst" is answered with "we're on our way" — not a voicemail.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 05 INVESTMENT ═══════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">YOUR MONTHLY INVESTMENT</span></div>
+    <p class="sec-intro">The Professional Plan is offered as a <strong>6-month facility agreement</strong> with a fixed monthly fee. Final pricing is confirmed after your free facility assessment.</p>
+    <table class="inv-table">
+      <tr><th>Program Component</th><th>Scope</th><th style="width:150px;">Monthly</th></tr>
+      <tr>
+        <td>Professional Plan — Base</td>
+        <td>2 full-day sessions · contractor + technician · all systems</td>
+        <td><span class="inv-fill"></span></td>
+      </tr>
+      <tr>
+        <td>24/7 Emergency Coverage</td>
+        <td>1 covered intervention per month</td>
+        <td><span class="inv-fill"></span></td>
+      </tr>
+      <tr class="inv-total">
+        <td>TOTAL MONTHLY INVESTMENT</td>
+        <td>6-month agreement</td>
+        <td><span class="inv-fill"></span></td>
+      </tr>
+    </table>
+    <p class="inv-note">Labor-only monthly fee. Materials quoted separately and approved before purchase. Sessions are full working days of up to eight hours, scheduled around your service hours to keep your operation undisturbed.</p>
+  </div>
+
+  <!-- ═══ CTA ═════════════════════════════════════════════ -->
+  <div class="cta">
+    <div class="cta-grid">
+      <div>
+        <div class="cta-title">STOP PAYING FOR EMERGENCIES.<br><em>START RUNNING A SYSTEM.</em></div>
+        <p class="cta-text">The next step costs nothing: we walk your facility, document its current condition, identify the risks — and build the first monthly plan for your restaurant. You'll see exactly what we see before you commit to anything.</p>
+      </div>
+      <div class="cta-box">
+        <div class="free">FREE FACILITY<br>ASSESSMENT</div>
+        <div class="sub">Schedule Today — Zero Cost</div>
+        <div class="contact">
+          calamultiservices.com<br>
+          info@calamultiservices.com<br>
+          Los Angeles, CA
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>CALA MULTISERVICES · PROFESSIONAL PLAN PROPOSAL</span>
+    <span>CMS-PROP-PRO-001 · JULY 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>
